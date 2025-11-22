@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url("https://i.pinimg.com/1200x/f1/04/35/f104352fc178d10d3907522edb91659d.jpg") center/cover no-repeat;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .reg-box {
+            width: 500px; /* LONG BOX */
+            padding: 40px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 18px;
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+        }
+
+        .reg-box h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 26px;
+        }
+
+        .input-box {
+            position: relative;
+            width: 70%;  /* SMALLER INPUT FIELDS */
+            margin: 0 auto 20px auto;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .input-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        button {
+            width: 70%;
+            padding: 12px;
+            margin-left: 15%;
+            background: #2980b9;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+            color: #fff;
+        }
+
+        .login-link a {
+            color: #00eaff;
+            text-decoration: none;
+        }
+
+        .error {
+            background: rgba(255,0,0,0.7);
+            padding: 10px;
+            border-radius: 10px;
+            color: white;
+            width: 70%;
+            margin: 0 auto 20px auto;
+            text-align: center;
+        }
+    </style>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body>
+
+    <div class="reg-box">
+
+        <h2>Create Account</h2>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="input-box">
+                <i class="fa fa-user"></i>
+                <input type="text" name="fullname" placeholder="Full Name" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="input-box">
+                <i class="fa fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="login-link">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+</body>
+</html>

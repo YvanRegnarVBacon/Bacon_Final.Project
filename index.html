@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugbo Spots - Private Tours in Cebu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #2980b9;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --white: #ffffff;
+            --gray-light: #ecf0f1;
+            --gray-medium: #bdc3c7;
+            --gray-dark: #7f8c8d;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            color: var(--dark);
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--gray-light);
+            color: var(--accent);
+            text-decoration: none; /* Ensure no underline on hover */
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            color: white;
+            padding: 8rem 0;
+            text-align: center;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* HERO IMAGE - Replace with your own image */
+            background: url('https://i.pinimg.com/1200x/18/28/8c/18288c052ebbe67845a15ebe2d150039.jpg') center/cover no-repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.8s;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+            transform: translateY(-3px);
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin: 4rem 0 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .map-info {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .map-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .map-info p {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            height: 280px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.1);
+        }
+
+        /* Tours Section */
+        .tours-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .tour-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .tour-card:hover {
+            transform: translateY(-10px) rotateY(5deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .tour-image {
+            height: 220px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .tour-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .tour-card:hover .tour-image img {
+            transform: scale(1.1);
+        }
+
+        .tour-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .tour-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+            line-height: 1.3;
+        }
+
+        .tour-info p {
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .tour-features {
+            list-style: none;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .tour-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tour-features i {
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .tour-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .price-amount {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price-duration {
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+            height: 500px;
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Bookings Section */
+        .bookings-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .bookings-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .booking-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .booking-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .status-completed {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--info);
+        }
+
+        .booking-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .booking-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .booking-details {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .booking-detail {
+            display: flex;
+            margin-bottom: 8px;
+        }
+
+        .booking-detail-label {
+            font-weight: 600;
+            min-width: 120px;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .empty-bookings {
+            text-align: center;
+            padding: 50px;
+            color: var(--dark);
+            grid-column: 1 / -1;
+        }
+
+        .empty-bookings i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .contact-info {
+            max-width: 700px;
+            margin-bottom: 50px;
+            width: 100%;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-bottom: 30px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-items: center;
+        }
+
+        .contact-details li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 15px;
+            background: var(--white);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .contact-details li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-details i {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .contact-details li:hover i {
+            background: var(--secondary);
+            transform: rotateY(180deg);
+        }
+
+        .contact-details strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .contact-details p {
+            color: var(--dark);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .contact-form textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* Form Row */
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Payment Options */
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: var(--secondary);
+        }
+
+        .payment-option.selected {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .payment-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .payment-form {
+            display: none;
+        }
+
+        .payment-form.active {
+            display: block;
+        }
+
+        /* Booking Summary */
+        .booking-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Credit Card Styling */
+        .credit-card-form {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-icons {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 25px;
+            margin-left: 5px;
+            background-color: white;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Section Visibility */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-right: 20px;
+        }
+
+        .profile-info h2 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: var(--dark);
+        }
+
+        .profile-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* 3D Button Effect */
+        .btn-3d {
+            position: relative;
+            box-shadow: 0 6px 0 var(--accent), 0 8px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.1s ease;
+        }
+
+        .btn-3d:active {
+            box-shadow: 0 2px 0 var(--accent), 0 3px 5px rgba(0, 0, 0, 0.2);
+            transform: translateY(4px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-image {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 6rem 0;
+            }
+
+            .hero h2 {
+                font-size: 2.3rem;
+            }
+
+            .gallery-grid, .tours-grid, .bookings-list {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .payment-options {
+                flex-direction: column;
+            }
+
+            .about-image {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-map-marked-alt fa-2x" style="color: var(--primary);"></i>
+                <h1>SugboSpots</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-section="tours">Private Tours</a></li>
+                    <li><a href="#" class="nav-link" data-section="gallery">Gallery</a></li>
+                    <li><a href="#" class="nav-link" data-section="bookings">My Bookings</a></li>
+                    <li><a href="#" class="nav-link" data-section="profile">Profile</a></li>
+                    <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container hero-content">
+                <h2>Discover Cebu's Hidden Gems</h2>
+                <p>Experience the beauty of Cebu with personalized private tours to pristine beaches, majestic waterfalls, and cultural landmarks.</p>
+                <button class="btn btn-outline" onclick="switchToTours()">Explore Private Tours</button>
+            </div>
+        </div>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Explore Cebu</h2>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d500407.8204365693!2d123.56155365625!3d10.359097500000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a9992581e74dcf%3A0x528718b8283dcee6!2sCebu%2C%20Philippines!5e0!3m2!1sen!2sus!4v1717312345678!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div class="map-info">
+                    <h3>Cebu Island - The Queen City of the South</h3>
+                    <p>Cebu is a province in the Philippines consisting of the main island itself and 167 surrounding islands. Known for its stunning beaches, rich history, and vibrant culture, Cebu offers diverse experiences from city exploration to island adventures.</p>
+                    <p>Our private tours cover the best destinations across the island, ensuring you experience the true beauty of Cebu at your own pace.</p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="page-section about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>About</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <!-- ABOUT IMAGE - Replace with your own image -->
+                    <img src="https://i.pinimg.com/736x/33/1f/30/331f305839917eb49ed7bf94aeec14ad.jpg" alt="SugboSpots Team">
+                </div>
+                <div class="about-text">
+                    <h2>Your Trusted Cebu Tour Partner</h2>
+                    <p>SugboSpots is a premier tour company based in Cebu, Philippines, dedicated to showcasing the best of our beautiful island. With years of experience in the tourism industry, we've crafted exceptional private tour experiences that allow visitors to explore Cebu's hidden gems and popular attractions alike.</p>
+                    <p>Our team of local guides are passionate about sharing our culture, history, and natural wonders with visitors from around the world. We believe in sustainable tourism that benefits local communities while providing unforgettable experiences for our guests.</p>
+                    <p>Whether you're seeking adventure, relaxation, or cultural immersion, SugboSpots offers customized private tours tailored to your preferences and interests. From majestic waterfalls to pristine beaches, from historical landmarks to vibrant local markets, we'll help you discover the true essence of Cebu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Private Tours Section -->
+    <section id="tours" class="page-section tours-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Private Tours</h2>
+            </div>
+            <div class="tours-grid">
+                <!-- Tour 1 -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <!-- TOUR IMAGE 1 - Replace with your own image -->
+                        <img src="https://i.pinimg.com/736x/3a/66/76/3a6676f55483d33a3de68e262c4aab87.jpg" alt="Kawasan Falls Canyoneering">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Kawasan Falls Canyoneering</h3>
+                        <p>Experience the thrill of canyoneering at the famous Kawasan Falls in Badian, Cebu.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check"></i> Kawasan Falls Canyoneering</li>
+                            <li><i class="fas fa-check"></i> Inambakan Falls Visit</li>
+                            <li><i class="fas fa-check"></i> Private Vehicle with Driver</li>
+                            <li><i class="fas fa-check"></i> Local Guide Included</li>
+                            <li><i class="fas fa-check"></i> Lunch at Local Restaurant</li>
+                        </ul>
+                        <div class="tour-price">
+                            <div>
+                                <span class="price-amount">₱6,500</span>
+                                <span class="price-duration">per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-3d" onclick="openModal('bookTour', 'Kawasan Falls Canyoneering', 6500)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2 -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <!-- TOUR IMAGE 2 - Replace with your own image -->
+                        <img src="https://alcoycebu.gov.ph/wp-content/uploads/photo-gallery/Osmena_Peak/146.jpg?bwg=1687578508" alt="Osmeña Peak">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Osmeña Peak</h3>
+                        <p>Discover Cebu's highest point with breathtaking 360-degree views.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check"></i> Osmeña Peak Sunrise Hike</li>
+                            <li><i class="fas fa-check"></i> Private Transportation</li>
+                            <li><i class="fas fa-check"></i> Local Guide Included</li>
+                            <li><i class="fas fa-check"></i> Breakfast and Lunch Included</li>
+                        </ul>
+                        <div class="tour-price">
+                            <div>
+                                <span class="price-amount">₱3,800</span>
+                                <span class="price-duration">per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-3d" onclick="openModal('bookTour', 'Osmeña Peak', 3800)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 3 -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <!-- TOUR IMAGE 3 - Replace with your own image -->
+                        <img src="https://media-cdn.tripadvisor.com/media/attractions-splice-spp-674x446/10/39/d1/3a.jpg" alt="Moalboal Sardine Run">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Moalboal Sardine Run</h3>
+                        <p>Swim with millions of sardines in Moalboal's pristine waters.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check"></i> Private Boat Rental</li>
+                            <li><i class="fas fa-check"></i> Snorkeling at Pescador Island</li>
+                            <li><i class="fas fa-check"></i> Sardine Run Experience</li>
+                            <li><i class="fas fa-check"></i> Local Guide Included</li>
+                            <li><i class="fas fa-check"></i> Beachside Lunch</li>
+                        </ul>
+                        <div class="tour-price">
+                            <div>
+                                <span class="price-amount">₱5,200</span>
+                                <span class="price-duration">per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-3d" onclick="openModal('bookTour', 'Moalboal Sardine Run', 5200)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 4 -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <!-- TOUR IMAGE 4 - Replace with your own image -->
+                        <img src="https://gttp.images.tshiftcdn.com/198526/x/0/simala-shrine.jpg" alt="Simala Shrine">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Simala Shrine</h3>
+                        <p>Visit the magnificent Simala Shrine in Sibonga, Cebu.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check"></i> Simala Shrine Visit</li>
+                            <li><i class="fas fa-check"></i> Private Transportation</li>
+                            <li><i class="fas fa-check"></i> Local Guide Included</li>
+                            <li><i class="fas fa-check"></i> Lunch Included</li>
+                        </ul>
+                        <div class="tour-price">
+                            <div>
+                                <span class="price-amount">₱3,200</span>
+                                <span class="price-duration">per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-3d" onclick="openModal('bookTour', 'Simala Shrine', 3200)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 5 -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <!-- TOUR IMAGE 5 - Replace with your own image -->
+                        <img src="https://www.underwaterjournal.com/wp-content/uploads/2024/05/R4A9805.jpg" alt="Oslob Whale Sharks">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Oslob Whale Sharks</h3>
+                        <p>Swim with gentle giants in Oslob, Cebu.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check"></i> Whale Shark Watching</li>
+                            <li><i class="fas fa-check"></i> Private Transportation</li>
+                            <li><i class="fas fa-check"></i> Local Guide Included</li>
+                            <li><i class="fas fa-check"></i> Breakfast Included</li>
+                        </ul>
+                        <div class="tour-price">
+                            <div>
+                                <span class="price-amount">₱4,800</span>
+                                <span class="price-duration">per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-3d" onclick="openModal('bookTour', 'Oslob Whale Sharks', 4800)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 6 -->
+                <div class="tour-card">
+                    <div class="tour-image">
+                        <!-- TOUR IMAGE 6 - Replace with your own image -->
+                        <img src="https://www.cebutours.ph/wp-content/uploads/2021/11/Temple-of-Leah-2-1.jpg" alt="Temple of Leah">
+                    </div>
+                    <div class="tour-info">
+                        <h3>Temple of Leah</h3>
+                        <p>Explore the grand Temple of Leah in Cebu City.</p>
+                        <ul class="tour-features">
+                            <li><i class="fas fa-check"></i> Temple of Leah Visit</li>
+                            <li><i class="fas fa-check"></i> Private Transportation</li>
+                            <li><i class="fas fa-check"></i> Local Guide Included</li>
+                            <li><i class="fas fa-check"></i> Lunch Included</li>
+                        </ul>
+                        <div class="tour-price">
+                            <div>
+                                <span class="price-amount">₱4,500</span>
+                                <span class="price-duration">per person</span>
+                            </div>
+                            <button class="btn btn-primary btn-3d" onclick="openModal('bookTour', 'Temple of Leah', 2500)">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="page-section gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cebu Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <!-- Destination 1 -->
+                <div class="gallery-item">
+                    <!-- GALLERY IMAGE 1 - Replace with your own image -->
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0c/b5/40/7c/amazing-waterfalls.jpg?w=1200&h=-1&s=1" alt="Kawasan Falls" class="gallery-image">
+                </div>
+
+                <!-- Destination 2 -->
+                <div class="gallery-item">
+                    <!-- GALLERY IMAGE 2 - Replace with your own image -->
+                    <img src="https://www.littlenomadid.com/wp-content/uploads/2014/04/osmena-peak-cebu.jpg" alt="Osmeña Peak" class="gallery-image">
+                </div>
+
+                <!-- Destination 3 -->
+                <div class="gallery-item">
+                    <!-- GALLERY IMAGE 3 - Replace with your own image -->
+                    <img src="https://live.staticflickr.com/65535/49796300913_fe5c1100bb_b.jpg" alt="Temple of Leah" class="gallery-image">
+                </div>
+
+                <!-- Destination 4 -->
+                <div class="gallery-item">
+                    <!-- GALLERY IMAGE 4 - Replace with your own image -->
+                    <img src="https://prettyface2016.wordpress.com/wp-content/uploads/2016/02/white-beach-basdaku-moalboal-cebu-philippines.jpg?w=561&h=374" alt="Moalboal" class="gallery-image">
+                </div>
+
+                <!-- Destination 5 -->
+                <div class="gallery-item">
+                    <!-- GALLERY IMAGE 5 - Replace with your own image -->
+                    <img src="https://www.lifextravel.com/wp-content/uploads/2024/01/simala-church-cebu-ph.jpg" alt="Simala Shrine" class="gallery-image">
+                </div>
+
+                <!-- Destination 6 -->
+                <div class="gallery-item">
+                    <!-- GALLERY IMAGE 6 - Replace with your own image -->
+                    <img src="https://www.rjdexplorer.com/wp-content/uploads/2016/02/24880223880_61ddde8263_z.jpg" alt="Cebu Taoist Temple" class="gallery-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bookings Section -->
+    <section id="bookings" class="page-section bookings-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Bookings</h2>
+            </div>
+            <div class="bookings-list" id="bookingsList">
+                <!-- Bookings will be populated by JavaScript -->
+                <div class="empty-bookings">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>No Bookings Yet</h3>
+                    <p>You haven't made any bookings yet. Explore our tours and book your Cebu adventure!</p>
+                    <button class="btn btn-primary" onclick="switchToTours()">Browse Tours</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile" class="page-section profile-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Profile</h2>
+            </div>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Guest User</h2>
+                        <p id="profileEmail">No email provided</p>
+                    </div>
+                </div>
+                <form id="profileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-control" placeholder="Enter your first name">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" placeholder="Enter your last name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" class="form-control" rows="3" placeholder="Enter your address"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" class="form-control" placeholder="Enter your age">
+                        </div>
+                        <div class="form-group">
+                            <label for="nationality">Nationality</label>
+                            <input type="text" id="nationality" class="form-control" placeholder="Enter your nationality">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emergencyContact">Emergency Contact</label>
+                        <input type="text" id="emergencyContact" class="form-control" placeholder="Name and phone number of emergency contact">
+                    </div>
+                    <div class="form-group">
+                        <label for="preferences">Travel Preferences</label>
+                        <textarea id="preferences" class="form-control" rows="3" placeholder="Any dietary restrictions, accessibility needs, or special preferences..."></textarea>
+                    </div>
+                    <div class="profile-actions">
+                        <button type="button" class="btn btn-info" id="editProfileBtn" onclick="enableEditing()">Edit Profile</button>
+                        <button type="button" class="btn btn-success" id="saveProfileBtn" onclick="saveProfile()" style="display: none;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="page-section contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Telephone</strong>
+                                <p>+63 32 123 4567</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p>info@sugbospots.com</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <strong>Website</strong>
+                                <p>www.sugbospots.com</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Business Hours</strong>
+                                <p>Monday - Sunday: 6:00 AM - 10:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2023 Sugbo Spots. All rights reserved. | Your Trusted Cebu Tour Partner</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Book Tour Modal -->
+    <div class="modal" id="bookTourModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bookingTitle">Book Your Tour</h3>
+                <button class="close-modal" onclick="closeModal('bookTourModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="destination">Destination/Tour</label>
+                        <input type="text" id="destination" class="form-control" readonly>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tourDate">Tour Date</label>
+                            <input type="date" id="tourDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tourTime">Tour Time</label>
+                            <select id="tourTime" class="form-control" required>
+                                <option value="">Select Time</option>
+                                <option value="05:00">5:00 AM (Sunrise Tours)</option>
+                                <option value="06:00">6:00 AM</option>
+                                <option value="07:00">7:00 AM</option>
+                                <option value="08:00">8:00 AM</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="adults">Adults (18+ years)</label>
+                            <select id="adults" class="form-control" required onchange="calculatePrice()">
+                                <option value="1">1 Adult</option>
+                                <option value="2" selected>2 Adults</option>
+                                <option value="3">3 Adults</option>
+                                <option value="4">4 Adults</option>
+                                <option value="5">5 Adults</option>
+                                <option value="6">6 Adults</option>
+                                <option value="7">7 Adults</option>
+                                <option value="8">8 Adults</option>
+                                <option value="9">9 Adults</option>
+                                <option value="10">10 Adults</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="children">Children (No age limit)</label>
+                            <select id="children" class="form-control" onchange="calculatePrice()">
+                                <option value="0" selected>0 Children</option>
+                                <option value="1">1 Child</option>
+                                <option value="2">2 Children</option>
+                                <option value="3">3 Children</option>
+                                <option value="4">4 Children</option>
+                                <option value="5">5 Children</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="infants">Infants (0-2 years)</label>
+                        <select id="infants" class="form-control">
+                            <option value="0" selected>0 Infants</option>
+                            <option value="1">1 Infant</option>
+                            <option value="2">2 Infants</option>
+                            <option value="3">3 Infants</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingEmail">Email Address</label>
+                            <input type="email" id="bookingEmail" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingPhone">Phone Number</label>
+                            <input type="tel" id="bookingPhone" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialRequests">Special Requests</label>
+                        <textarea id="specialRequests" class="form-control" rows="3" placeholder="Any dietary restrictions, accessibility needs, or special requests..."></textarea>
+                    </div>
+
+                    <!-- Booking Summary -->
+                    <div class="booking-summary">
+                        <h4>Booking Summary</h4>
+                        <div class="summary-item">
+                            <span>Tour:</span>
+                            <span id="summaryTour">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Date & Time:</span>
+                            <span id="summaryDateTime">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Adults:</span>
+                            <span id="summaryAdults">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Children:</span>
+                            <span id="summaryChildren">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Infants:</span>
+                            <span id="summaryInfants">-</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Price:</span>
+                            <span id="summaryTotal">₱0</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="closeModal('bookTourModal')">Cancel</button>
+                <button class="btn btn-primary" onclick="proceedToPayment()">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="paymentTitle">Complete Your Payment</h3>
+                <button class="close-modal" onclick="closeModal('paymentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>Select Payment Method</h4>
+                <div class="payment-options">
+                    <div class="payment-option" onclick="selectPaymentMethod('creditCard')">
+                        <i class="fas fa-credit-card"></i>
+                        <p>Credit Card</p>
+                    </div>
+                    <div class="payment-option" onclick="selectPaymentMethod('gcash')">
+                        <i class="fas fa-mobile-alt"></i>
+                        <p>GCash</p>
+                    </div>
+                    <div class="payment-option" onclick="selectPaymentMethod('paypal')">
+                        <i class="fab fa-paypal"></i>
+                        <p>PayPal</p>
+                    </div>
+                </div>
+
+                <!-- Credit Card Form -->
+                <div id="creditCardForm" class="payment-form">
+                    <div class="credit-card-form">
+                        <div class="card-icons">
+                            <div class="card-icon">VISA</div>
+                            <div class="card-icon">MC</div>
+                            <div class="card-icon">AMEX</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GCash Form -->
+                <div id="gcashForm" class="payment-form">
+                    <div class="form-group">
+                        <label for="gcashNumber">GCash Mobile Number</label>
+                        <input type="text" id="gcashNumber" class="form-control" placeholder="09XX XXX XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <p>After clicking "Complete Payment", you will be redirected to the GCash app to complete your transaction.</p>
+                    </div>
+                </div>
+
+                <!-- PayPal Form -->
+                <div id="paypalForm" class="payment-form">
+                    <div class="form-group">
+                        <p>After clicking "Complete Payment", you will be redirected to PayPal to complete your transaction.</p>
+                    </div>
+                </div>
+
+                <!-- Payment Summary -->
+                <div class="booking-summary">
+                    <h4>Payment Summary</h4>
+                    <div class="summary-item">
+                        <span>Tour:</span>
+                        <span id="paymentSummaryTour">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Date & Time:</span>
+                        <span id="paymentSummaryDateTime">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Guests:</span>
+                        <span id="paymentSummaryGuests">-</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total Amount:</span>
+                        <span id="paymentSummaryTotal">₱0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="backToBooking()">Back</button>
+                <button class="btn btn-success" onclick="processPayment()">Complete Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let bookings = JSON.parse(localStorage.getItem('sugboSpotsBookings')) || [];
+        let currentBooking = {};
+        let selectedPaymentMethod = '';
+        let isEditingProfile = false;
+
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Remove active class from all links
+                    navLinks.forEach(l => l.classList.remove('active'));
+
+                    // Add active class to clicked link
+                    this.classList.add('active');
+
+                    // Hide all sections
+                    const sections = document.querySelectorAll('.page-section');
+                    sections.forEach(section => section.classList.remove('active'));
+
+                    // Show the selected section
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+
+                    // If it's the bookings section, update the bookings list
+                    if (sectionId === 'bookings') {
+                        updateBookingsList();
+                    }
+
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+
+            // Set minimum date for booking to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tourDate').min = today;
+
+            // Add event listeners for booking form
+            document.getElementById('tourDate').addEventListener('change', updateBookingSummary);
+            document.getElementById('tourTime').addEventListener('change', updateBookingSummary);
+            document.getElementById('adults').addEventListener('change', updateBookingSummary);
+            document.getElementById('children').addEventListener('change', updateBookingSummary);
+            document.getElementById('infants').addEventListener('change', updateBookingSummary);
+
+            // Initialize bookings list
+            updateBookingsList();
+
+            // Initialize profile data
+            const profileData = JSON.parse(localStorage.getItem('sugboSpotsProfile')) || {
+                firstName: '',
+                lastName: '',
+                email: '',
+                phone: '',
+                address: '',
+                age: '',
+                nationality: '',
+                emergencyContact: '',
+                preferences: ''
+            };
+
+            // Populate profile form
+            document.getElementById('firstName').value = profileData.firstName;
+            document.getElementById('lastName').value = profileData.lastName;
+            document.getElementById('email').value = profileData.email;
+            document.getElementById('phone').value = profileData.phone;
+            document.getElementById('address').value = profileData.address;
+            document.getElementById('age').value = profileData.age;
+            document.getElementById('nationality').value = profileData.nationality;
+            document.getElementById('emergencyContact').value = profileData.emergencyContact;
+            document.getElementById('preferences').value = profileData.preferences;
+
+            // Update profile display
+            updateProfileDisplay();
+
+            // Disable form fields initially
+            disableProfileEditing();
+        });
+
+        // Profile functions
+        function enableEditing() {
+            isEditingProfile = true;
+            document.getElementById('editProfileBtn').style.display = 'none';
+            document.getElementById('saveProfileBtn').style.display = 'inline-block';
+
+            // Enable all form fields
+            const formControls = document.querySelectorAll('#profileForm .form-control');
+            formControls.forEach(control => {
+                control.disabled = false;
+            });
+        }
+
+        function disableProfileEditing() {
+            isEditingProfile = false;
+            document.getElementById('editProfileBtn').style.display = 'inline-block';
+            document.getElementById('saveProfileBtn').style.display = 'none';
+
+            // Disable all form fields
+            const formControls = document.querySelectorAll('#profileForm .form-control');
+            formControls.forEach(control => {
+                control.disabled = true;
+            });
+        }
+
+        function saveProfile() {
+            const profileData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                age: document.getElementById('age').value,
+                nationality: document.getElementById('nationality').value,
+                emergencyContact: document.getElementById('emergencyContact').value,
+                preferences: document.getElementById('preferences').value
+            };
+
+            // Save to localStorage
+            localStorage.setItem('sugboSpotsProfile', JSON.stringify(profileData));
+
+            // Update profile display
+            updateProfileDisplay();
+
+            // Disable editing mode
+            disableProfileEditing();
+
+            alert('Profile saved successfully!');
+        }
+
+        function updateProfileDisplay() {
+            const profileData = JSON.parse(localStorage.getItem('sugboSpotsProfile')) || {
+                firstName: '',
+                lastName: '',
+                email: '',
+                phone: '',
+                address: '',
+                age: '',
+                nationality: '',
+                emergencyContact: '',
+                preferences: ''
+            };
+
+            const firstName = profileData.firstName || '';
+            const lastName = profileData.lastName || '';
+            const email = profileData.email || '';
+
+            if (firstName || lastName) {
+                document.getElementById('profileName').textContent = `${firstName} ${lastName}`.trim();
+            } else {
+                document.getElementById('profileName').textContent = 'Guest User';
+            }
+
+            if (email) {
+                document.getElementById('profileEmail').textContent = email;
+            } else {
+                document.getElementById('profileEmail').textContent = 'No email provided';
+            }
+        }
+
+        // Modal functions
+        function openModal(modalType, destination, price) {
+            if (modalType === 'bookTour') {
+                document.getElementById('bookingTitle').textContent = 'Book Tour: ' + destination;
+                document.getElementById('destination').value = destination;
+                currentBooking.destination = destination;
+                currentBooking.basePrice = price;
+                document.getElementById('bookTourModal').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('bookTourModal').classList.add('show');
+                }, 10);
+
+                // Initialize booking summary
+                updateBookingSummary();
+                calculatePrice();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+            setTimeout(() => {
+                document.getElementById(modalId).style.display = 'none';
+            }, 300);
+        }
+
+        function switchToTours() {
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector('[data-section="tours"]').classList.add('active');
+            document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+            document.getElementById('tours').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function updateBookingSummary() {
+            const destination = document.getElementById('destination').value;
+            const tourDate = document.getElementById('tourDate').value;
+            const tourTime = document.getElementById('tourTime').value;
+            const adults = document.getElementById('adults').value;
+            const children = document.getElementById('children').value;
+            const infants = document.getElementById('infants').value;
+
+            document.getElementById('summaryTour').textContent = destination;
+            document.getElementById('summaryAdults').textContent = adults;
+            document.getElementById('summaryChildren').textContent = children;
+            document.getElementById('summaryInfants').textContent = infants;
+
+            if (tourDate && tourTime) {
+                const dateObj = new Date(tourDate);
+                const formattedDate = dateObj.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                document.getElementById('summaryDateTime').textContent = `${formattedDate} at ${tourTime}`;
+            } else {
+                document.getElementById('summaryDateTime').textContent = '-';
+            }
+
+            calculatePrice();
+        }
+
+        function calculatePrice() {
+            const adults = parseInt(document.getElementById('adults').value) || 0;
+            const children = parseInt(document.getElementById('children').value) || 0;
+            const infants = parseInt(document.getElementById('infants').value) || 0;
+
+            // Calculate total (children at 50% discount, infants free)
+            const adultTotal = adults * currentBooking.basePrice;
+            const childTotal = children * (currentBooking.basePrice * 0.5);
+            const total = adultTotal + childTotal;
+
+            // Format and display the total
+            document.getElementById('summaryTotal').textContent = `₱${total.toLocaleString()}`;
+            currentBooking.totalPrice = total;
+            currentBooking.adults = adults;
+            currentBooking.children = children;
+            currentBooking.infants = infants;
+        }
+
+        function proceedToPayment() {
+            const destination = document.getElementById('destination').value;
+            const tourDate = document.getElementById('tourDate').value;
+            const tourTime = document.getElementById('tourTime').value;
+            const adults = document.getElementById('adults').value;
+            const children = document.getElementById('children').value;
+            const infants = document.getElementById('infants').value;
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('bookingEmail').value;
+            const phone = document.getElementById('bookingPhone').value;
+            const specialRequests = document.getElementById('specialRequests').value;
+
+            // Validate required fields
+            let hasError = false;
+
+            if (!tourDate) {
+                document.getElementById('tourDate').style.borderColor = 'red';
+                hasError = true;
+            } else {
+                document.getElementById('tourDate').style.borderColor = '';
+            }
+
+            if (!tourTime) {
+                document.getElementById('tourTime').style.borderColor = 'red';
+                hasError = true;
+            } else {
+                document.getElementById('tourTime').style.borderColor = '';
+            }
+
+            if (!fullName) {
+                document.getElementById('fullName').style.borderColor = 'red';
+                hasError = true;
+            } else {
+                document.getElementById('fullName').style.borderColor = '';
+            }
+
+            if (!email) {
+                document.getElementById('bookingEmail').style.borderColor = 'red';
+                hasError = true;
+            } else {
+                document.getElementById('bookingEmail').style.borderColor = '';
+            }
+
+            if (!phone) {
+                document.getElementById('bookingPhone').style.borderColor = 'red';
+                hasError = true;
+            } else {
+                document.getElementById('bookingPhone').style.borderColor = '';
+            }
+
+            if (hasError) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Save booking details
+            currentBooking.date = tourDate;
+            currentBooking.time = tourTime;
+            currentBooking.fullName = fullName;
+            currentBooking.email = email;
+            currentBooking.phone = phone;
+            currentBooking.specialRequests = specialRequests;
+
+            // Update payment summary
+            document.getElementById('paymentSummaryTour').textContent = destination;
+            document.getElementById('paymentSummaryTotal').textContent = `₱${currentBooking.totalPrice.toLocaleString()}`;
+            document.getElementById('paymentSummaryGuests').textContent = `${adults} Adults, ${children} Children, ${infants} Infants`;
+
+            const dateObj = new Date(tourDate);
+            const formattedDate = dateObj.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            document.getElementById('paymentSummaryDateTime').textContent = `${formattedDate} at ${tourTime}`;
+
+            // Close booking modal and open payment modal
+            closeModal('bookTourModal');
+            document.getElementById('paymentModal').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('paymentModal').classList.add('show');
+            }, 10);
+        }
+
+        function backToBooking() {
+            closeModal('paymentModal');
+            document.getElementById('bookTourModal').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('bookTourModal').classList.add('show');
+            }, 10);
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+
+            // Remove selected class from all payment options
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Add selected class to clicked option
+            event.currentTarget.classList.add('selected');
+
+            // Hide all payment forms
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.classList.remove('active');
+            });
+
+            // Show selected payment form
+            document.getElementById(method + 'Form').classList.add('active');
+        }
+
+        function processPayment() {
+            // Validate selected payment method
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method.');
+                return;
+            }
+
+            // Validate payment form based on selected method
+            let isValid = true;
+
+            if (selectedPaymentMethod === 'creditCard') {
+                const cardNumber = document.getElementById('cardNumber').value;
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value;
+                const cardName = document.getElementById('cardName').value;
+
+                if (!cardNumber || !expiryDate || !cvv || !cardName) {
+                    alert('Please fill in all credit card details.');
+                    isValid = false;
+                }
+            } else if (selectedPaymentMethod === 'gcash') {
+                const gcashNumber = document.getElementById('gcashNumber').value;
+                if (!gcashNumber) {
+                    alert('Please enter your GCash mobile number.');
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) return;
+
+            // Create booking object
+            const booking = {
+                id: Date.now(),
+                bookingRef: 'SS' + Math.floor(100000 + Math.random() * 900000),
+                destination: currentBooking.destination,
+                date: currentBooking.date,
+                time: currentBooking.time,
+                adults: currentBooking.adults,
+                children: currentBooking.children,
+                infants: currentBooking.infants,
+                fullName: currentBooking.fullName,
+                email: currentBooking.email,
+                phone: currentBooking.phone,
+                specialRequests: currentBooking.specialRequests,
+                totalPrice: `₱${currentBooking.totalPrice.toLocaleString()}`,
+                status: 'Confirmed',
+                bookingDate: new Date().toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }),
+                paymentMethod: selectedPaymentMethod === 'creditCard' ? 'Credit Card' :
+                              selectedPaymentMethod === 'gcash' ? 'GCash' : 'PayPal',
+                guide: getRandomGuide(),
+                meetingPoint: getRandomMeetingPoint(),
+                duration: getTourDuration(currentBooking.destination),
+                included: getIncludedItems(currentBooking.destination),
+                image: getTourImage(currentBooking.destination)
+            };
+
+            // Add to bookings array
+            bookings.push(booking);
+
+            // Save to localStorage
+            localStorage.setItem('sugboSpotsBookings', JSON.stringify(bookings));
+
+            // Update bookings list
+            updateBookingsList();
+
+            // Close modal and reset form
+            closeModal('paymentModal');
+            document.getElementById('bookingForm').reset();
+
+            // Navigate to bookings section
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector('[data-section="bookings"]').classList.add('active');
+            document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+            document.getElementById('bookings').classList.add('active');
+
+            // Show success message
+            alert(`Payment successful! Your tour has been booked.\nBooking Reference: ${booking.bookingRef}\nA confirmation email has been sent to ${booking.email}.`);
+        }
+
+        function updateBookingsList() {
+            const bookingsList = document.getElementById('bookingsList');
+
+            if (bookings.length === 0) {
+                bookingsList.innerHTML = `
+                    <div class="empty-bookings">
+                        <i class="fas fa-calendar-times"></i>
+                        <h3>No Bookings Yet</h3>
+                        <p>You haven't made any bookings yet. Explore our tours and book your Cebu adventure!</p>
+                        <button class="btn btn-primary" onclick="switchToTours()">Browse Tours</button>
+                    </div>
+                `;
+                return;
+            }
+
+            bookingsList.innerHTML = bookings.map(booking => `
+                <div class="booking-card">
+                    <div class="booking-header">
+                        <h3 class="booking-title">${booking.destination}</h3>
+                        <span class="booking-status ${booking.status === 'Confirmed' ? 'status-confirmed' : booking.status === 'Completed' ? 'status-completed' : 'status-pending'}">${booking.status}</span>
+                    </div>
+                    <div class="booking-image">
+                        <img src="${booking.image}" alt="${booking.destination}">
+                    </div>
+                    <div class="booking-details">
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Booking Ref:</span>
+                            <span>${booking.bookingRef}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Date:</span>
+                            <span>${new Date(booking.date).toLocaleDateString()} at ${booking.time}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Duration:</span>
+                            <span>${booking.duration}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Guests:</span>
+                            <span>${booking.adults} Adults, ${booking.children} Children, ${booking.infants} Infants</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Guide:</span>
+                            <span>${booking.guide}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Meeting Point:</span>
+                            <span>${booking.meetingPoint}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Total:</span>
+                            <span>${booking.totalPrice}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Payment Method:</span>
+                            <span>${booking.paymentMethod}</span>
+                        </div>
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Booking Date:</span>
+                            <span>${booking.bookingDate}</span>
+                        </div>
+                        ${booking.specialRequests ? `
+                        <div class="booking-detail">
+                            <span class="booking-detail-label">Special Requests:</span>
+                            <span>${booking.specialRequests}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                    <div class="booking-actions">
+                        <button class="btn btn-info" onclick="modifyBooking(${booking.id})">Modify</button>
+                        <button class="btn btn-danger" onclick="cancelBooking(${booking.id})">Cancel</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function modifyBooking(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking) {
+                // Pre-fill the booking form with existing data
+                document.getElementById('destination').value = booking.destination;
+                document.getElementById('tourDate').value = booking.date;
+                document.getElementById('tourTime').value = booking.time;
+                document.getElementById('adults').value = booking.adults;
+                document.getElementById('children').value = booking.children;
+                document.getElementById('infants').value = booking.infants;
+                document.getElementById('fullName').value = booking.fullName;
+                document.getElementById('bookingEmail').value = booking.email;
+                document.getElementById('bookingPhone').value = booking.phone;
+                document.getElementById('specialRequests').value = booking.specialRequests || '';
+
+                // Set current booking details
+                currentBooking.destination = booking.destination;
+                currentBooking.basePrice = getDestinationPrice(booking.destination);
+
+                // Update booking summary
+                updateBookingSummary();
+
+                // Open the booking modal
+                document.getElementById('bookingTitle').textContent = 'Modify Booking: ' + booking.destination;
+                document.getElementById('bookTourModal').style.display = 'flex';
+                setTimeout(() => {
+                    document.getElementById('bookTourModal').classList.add('show');
+                }, 10);
+
+                // Remove the original booking
+                bookings = bookings.filter(b => b.id !== bookingId);
+                localStorage.setItem('sugboSpotsBookings', JSON.stringify(bookings));
+            }
+        }
+
+        function cancelBooking(bookingId) {
+            if (confirm('Are you sure you want to cancel this booking?')) {
+                bookings = bookings.filter(booking => booking.id !== bookingId);
+                localStorage.setItem('sugboSpotsBookings', JSON.stringify(bookings));
+                updateBookingsList();
+                alert('Booking has been cancelled. A refund will be processed within 5-7 business days.');
+            }
+        }
+
+        // Helper functions for realistic booking data
+        function getRandomGuide() {
+            const guides = ['Juan Dela Cruz', 'Maria Santos', 'Pedro Reyes', 'Anna Lopez', 'Carlos Garcia'];
+            return guides[Math.floor(Math.random() * guides.length)];
+        }
+
+        function getRandomMeetingPoint() {
+            const meetingPoints = [
+                'Cebu City - SM City Cebu',
+                'Cebu City - Ayala Center Cebu',
+                'Cebu City - Fuente Osmeña Circle',
+                'Mactan Airport - Arrival Area',
+                'Your Hotel Lobby (Cebu City)'
+            ];
+            return meetingPoints[Math.floor(Math.random() * meetingPoints.length)];
+        }
+
+        function getTourDuration(destination) {
+            const durations = {
+                "Kawasan Falls Canyoneering": "8-10 hours",
+                "Osmeña Peak": "6-8 hours",
+                "Moalboal Sardine Run": "7-9 hours",
+                "Simala Shrine": "5-7 hours",
+                "Oslob Whale Sharks": "10-12 hours",
+                "Temple of Leah": "4-6 hours"
+            };
+            return durations[destination] || "6-8 hours";
+        }
+
+        function getIncludedItems(destination) {
+            const inclusions = {
+                "Kawasan Falls Canyoneering": "Transportation, guide, lunch, entrance fees",
+                "Osmeña Peak": "Transportation, guide, breakfast, lunch",
+                "Moalboal Sardine Run": "Boat rental, guide, lunch, snorkeling gear",
+                "Simala Shrine": "Transportation, guide, entrance fees",
+                "Oslob Whale Sharks": "Transportation, guide, breakfast, entrance fees",
+                "Temple of Leah": "Transportation, guide, lunch"
+            };
+            return inclusions[destination] || "Transportation, guide";
+        }
+
+        function getTourImage(destination) {
+            const images = {
+                "Kawasan Falls Canyoneering": "https://images.unsplash.com/photo-1591275038022-ae8a56b8c0ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                "Osmeña Peak": "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                "Moalboal Sardine Run": "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                "Simala Shrine": "https://images.unsplash.com/photo-1571713084849-6691f293dce2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                "Oslob Whale Sharks": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80",
+                "Temple of Leah": "https://images.unsplash.com/photo-1526761122244-c726cf5e9b71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+            };
+            return images[destination] || "https://images.unsplash.com/photo-1552733407-5d5c46c3bb3b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80";
+        }
+
+        // Destination price data
+        function getDestinationPrice(destination) {
+            const prices = {
+                "Kawasan Falls Canyoneering": 6500,
+                "Osmeña Peak": 3800,
+                "Moalboal Sardine Run": 5200,
+                "Simala Shrine": 3200,
+                "Oslob Whale Sharks": 4800,
+                "Temple of Leah": 2500
+            };
+
+            return prices[destination] || 0;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const bookTourModal = document.getElementById('bookTourModal');
+            const paymentModal = document.getElementById('paymentModal');
+
+            if (event.target === bookTourModal) {
+                closeModal('bookTourModal');
+            }
+            if (event.target === paymentModal) {
+                closeModal('paymentModal');
+            }
+        }
+    </script>
+</body>
+</html>
